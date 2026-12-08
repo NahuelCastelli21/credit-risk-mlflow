@@ -1,0 +1,26 @@
+[project]
+name = "credit-risk-mlflow"
+version = "0.1.0"
+description = "Credit risk scoring (NPL prediction) on a simulated loan portfolio, tracked with MLflow"
+requires-python = ">=3.10"
+dependencies = ["mlflow>=3","numpy", "pandas", "scipy", "scikit-learn", "matplotlib"]
+
+[project.optional-dependencies]
+dev = ["pytest>=8", "ruff>=0.5"]
+
+[project.scripts]
+creditrisk = "creditrisk.cli:main"
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.pytest.ini_options]
+pythonpath = ["src"]
+testpaths = ["tests"]
+
+[tool.ruff]
+line-length = 120
+target-version = "py310"
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "UP", "B"]
